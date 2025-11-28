@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Madam Jii 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;500;700&family=Dancing+Script:wght@600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div id="app">
+        <!-- Scene 1: Coding POV -->
+        <section id="scene-intro" class="scene active">
+            <div class="laptop-screen">
+                <div class="vscode-window">
+                    <div class="vscode-header">
+                        <div class="dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="filename">birthday_wish.html</div>
+                    </div>
+                    <div class="vscode-content">
+                        <div class="line-numbers">
+                            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+                        </div>
+                        <div class="code-area">
+                            <span class="code-line"><span class="keyword">const</span> <span
+                                    class="variable">wish</span> = {</span>
+                            <span class="code-line">&nbsp;&nbsp;<span class="property">recipient</span>: <span
+                                    class="string">"Madam Jii 💖"</span>,</span>
+                            <span class="code-line">&nbsp;&nbsp;<span class="property">occasion</span>: <span
+                                    class="string">"Birthday"</span>,</span>
+                            <span class="code-line">&nbsp;&nbsp;<span class="property">message</span>: <span
+                                    class="string">"Too special for text..."</span></span>
+                            <span class="code-line">};</span>
+                            <span class="code-line"></span>
+                            <span class="code-line"><span class="comment">// Generating surprise...</span></span>
+                            <span class="code-line"><span class="function">launchWebsite</span>();</span>
+                        </div>
+                    </div>
+                    <div class="context-menu" id="context-menu">
+                        <div class="menu-item">Copy</div>
+                        <div class="menu-item">Paste</div>
+                        <div class="separator"></div>
+                        <div class="menu-item highlight" id="open-browser-btn"><i class="fas fa-globe"></i> Open in
+                            Browser</div>
+                    </div>
+                </div>
+                <div class="cursor" id="cursor"></div>
+            </div>
+            <div class="intro-overlay">
+                <h1>POV:</h1>
+                <p>Some wishes are too special for a text 💖<br>So I built you a website 🎂✨</p>
+            </div>
+        </section>
+
+        <!-- Scene 2: Loading -->
+        <section id="scene-loading" class="scene">
+            <div class="loader-content">
+                <div class="heart-pulse">💖</div>
+                <div class="loading-bar">
+                    <div class="progress"></div>
+                </div>
+                <p class="loading-text">Preparing something special...<br>For someone very special 💗</p>
+            </div>
+        </section>
+
+        <!-- Scene 3: Countdown -->
+        <section id="scene-countdown" class="scene">
+            <div class="confetti-container"></div>
+            <div class="countdown-content">
+                <div class="gift-box-container">
+                    <img src="assets/images/gift_box.png" alt="Gift Box" class="gift-box-img">
+                </div>
+                <h2>🎁 Time to Celebrate!</h2>
+                <p>The countdown is over... let's begin 🎉</p>
+                <button class="btn-primary" id="btn-celebrate">Let's Celebrate</button>
+            </div>
+        </section>
+
+        <!-- Scene 4: Greeting -->
+        <section id="scene-greeting" class="scene">
+            <div class="greeting-content">
+                <div class="cake-container">
+                    <img src="assets/images/birthday_cake.png" alt="Birthday Cake" class="cake-img">
+                </div>
+                <h1 class="main-title">Happy Birthday<br><span class="highlight-name">Madam Jii 💖</span></h1>
+                <p class="subtitle">It's your special day!</p>
+                <button class="btn-secondary" id="btn-moments">See Our Moments <i
+                        class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Scene 5: Gallery -->
+        <section id="scene-gallery" class="scene">
+            <h2>Moments With You 📸</h2>
+            <div class="gallery-container">
+                <div class="gallery-slide active">
+                    <img src="assets/images/couple_sunset.png" alt="Couple Sunset">
+                    <p class="caption">Beautiful moments with Madam Jii</p>
+                </div>
+                <!-- Add more slides here if needed -->
+            </div>
+            <button class="btn-secondary" id="btn-love-story">Our Love Story <i class="fas fa-arrow-right"></i></button>
+        </section>
+
+        <!-- Scene 6: Letter -->
+        <section id="scene-letter" class="scene">
+            <h2>A Special Letter</h2>
+            <div class="letter-container">
+                <div class="envelope-icon"><i class="fas fa-envelope-open-text"></i></div>
+                <div class="parchment">
+                    <div class="letter-text">
+                        <p><strong>My Dearest Madam Jii,</strong></p>
+                        <p>On this very special day, I want you to know how incredibly grateful I am to have you in my
+                            life...</p>
+                        <p>Thank you for being the wonderful, amazing, and truly magical person you are.</p>
+                        <p>The world is brighter because you're in it.</p>
+                        <p class="signature">Happy Birthday, beautiful soul 💌<br>Forever yours ❤️</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-text" id="btn-read-again">Read Again</button>
+            <button class="btn-primary" id="btn-finish">Make a Wish ✨</button>
+        </section>
+
+        <!-- Scene 7: Closing -->
+        <section id="scene-closing" class="scene">
+            <div class="tiktok-end">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <span>@JANE - E - MAN</span>
+                </div>
+                <p class="end-note">Made with ❤️KHAYYAM ABBASI</p>
+            </div>
+        </section>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-piano-horror-671.mp3" type="audio/mp3">
+        <!-- Placeholder emotional piano -->
+    </audio>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

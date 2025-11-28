@@ -1,0 +1,449 @@
+:root {
+    --bg-color: #0a0a0a;
+    --text-color: #ffffff;
+    --neon-purple: #C055FF;
+    --neon-pink: #FF72B5;
+    --neon-blue: #6A4CFF;
+    --neon-cyan: #00E0FF;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-main: 'Outfit', sans-serif;
+    --font-code: 'Fira Code', monospace;
+    --font-script: 'Dancing Script', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    overflow: hidden; /* Prevent scrolling, handle in scenes */
+    height: 100vh;
+    width: 100vw;
+}
+
+#app {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease-in-out, visibility 0.8s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    z-index: 1;
+}
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    font-family: var(--font-main);
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: 0 0 15px rgba(192, 85, 255, 0.4);
+    margin-top: 20px;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(192, 85, 255, 0.6);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 1rem;
+    margin-top: 20px;
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 224, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.3);
+}
+
+.btn-text {
+    background: none;
+    color: var(--text-color);
+    text-decoration: underline;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* Scene 1: Coding POV */
+#scene-intro {
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+}
+
+.laptop-screen {
+    width: 100%;
+    max-width: 800px;
+    position: relative;
+}
+
+.vscode-window {
+    background: #1e1e1e;
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    overflow: hidden;
+    border: 1px solid #333;
+    font-family: var(--font-code);
+    text-align: left;
+}
+
+.vscode-header {
+    background: #252526;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.dots {
+    display: flex;
+    gap: 6px;
+    margin-right: 15px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.filename {
+    color: #ccc;
+    font-size: 0.8rem;
+}
+
+.vscode-content {
+    padding: 20px;
+    display: flex;
+    color: #d4d4d4;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.line-numbers {
+    color: #858585;
+    display: flex;
+    flex-direction: column;
+    margin-right: 20px;
+    text-align: right;
+    user-select: none;
+}
+
+.code-area {
+    flex: 1;
+}
+
+.keyword { color: #c586c0; }
+.variable { color: #9cdcfe; }
+.string { color: #ce9178; }
+.property { color: #9cdcfe; }
+.function { color: #dcdcaa; }
+.comment { color: #6a9955; }
+
+.context-menu {
+    position: absolute;
+    background: #252526;
+    border: 1px solid #454545;
+    padding: 5px 0;
+    border-radius: 4px;
+    width: 200px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.2s ease;
+    z-index: 100;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.context-menu.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.menu-item {
+    padding: 8px 15px;
+    color: #ccc;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-item:hover, .menu-item.highlight {
+    background: #094771;
+    color: white;
+}
+
+.separator {
+    height: 1px;
+    background: #454545;
+    margin: 4px 0;
+}
+
+.cursor {
+    width: 20px;
+    height: 20px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M7 2l12 11.2-5.8.5 3.3 7.3-2.2.9-3.2-7.4-4.4 4V2z"/></svg>') no-repeat;
+    position: absolute;
+    top: 100%;
+    left: 100%;
+    transition: all 1s ease;
+    pointer-events: none;
+    z-index: 101;
+}
+
+.intro-overlay {
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1s forwards;
+}
+
+.intro-overlay h1 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--neon-purple);
+    margin-bottom: 10px;
+}
+
+/* Scene 2: Loading */
+#scene-loading {
+    background: #000;
+}
+
+.heart-pulse {
+    font-size: 4rem;
+    animation: pulse 1s infinite;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px var(--neon-pink));
+}
+
+.loading-bar {
+    width: 200px;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 0 auto 20px;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+    animation: loadProgress 3s linear forwards;
+}
+
+.loading-text {
+    font-size: 1.1rem;
+    color: #aaa;
+}
+
+/* Scene 3: Countdown */
+#scene-countdown {
+    background: radial-gradient(circle at center, #1a0b2e 0%, #000 100%);
+}
+
+.gift-box-img {
+    width: 200px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(192, 85, 255, 0.3));
+}
+
+/* Scene 4: Greeting */
+#scene-greeting {
+    background: radial-gradient(circle at center, #0b1a2e 0%, #000 100%);
+}
+
+.cake-img {
+    width: 250px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 30px rgba(255, 114, 181, 0.4));
+}
+
+.main-title {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.highlight-name {
+    color: transparent;
+    background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-weight: 700;
+    text-shadow: 0 0 30px rgba(255, 114, 181, 0.3);
+}
+
+/* Scene 5: Gallery */
+#scene-gallery {
+    background: #050505;
+}
+
+.gallery-container {
+    margin: 30px 0;
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 4/3;
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    border: 1px solid var(--glass-border);
+}
+
+.gallery-slide {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.gallery-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    padding: 20px;
+    color: white;
+    font-size: 1rem;
+}
+
+/* Scene 6: Letter */
+#scene-letter {
+    background: radial-gradient(circle at center, #1e0b1a 0%, #000 100%);
+}
+
+.letter-container {
+    margin: 20px auto;
+    max-width: 600px;
+    width: 90%;
+    height: 60vh;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    padding: 30px;
+    border-radius: 5px;
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+    position: relative;
+    font-family: var(--font-script);
+    font-size: 1.5rem;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.envelope-icon {
+    font-size: 3rem;
+    color: var(--neon-purple);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.signature {
+    margin-top: 30px;
+    text-align: right;
+    font-weight: bold;
+    color: #d63384;
+}
+
+/* Scene 7: Closing */
+#scene-closing {
+    background: #000;
+}
+
+.tiktok-end {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-bar {
+    background: #333;
+    padding: 10px 20px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #aaa;
+    width: 250px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes loadProgress {
+    to { width: 100%; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-title { font-size: 2rem; }
+    .vscode-window { font-size: 0.8rem; }
+    .letter-container { padding: 20px; font-size: 1.3rem; }
+}
